@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+ "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.rex.v2ray</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/opt/v2ray/v2ray</string>
+        <string>run</string>
+        <string>-config</string>
+        <string>/usr/local/opt/v2ray/config/__CONFIG__</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/usr/local/opt/v2ray</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/usr/local/opt/v2ray/logs/stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/usr/local/opt/v2ray/logs/stderr.log</string>
+</dict>
+</plist>

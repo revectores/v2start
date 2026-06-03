@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+PLIST_LABEL="com.rex.v2ray"
+INSTALL_DIR="/usr/local/opt/v2ray"
+
+echo "=== v2ray status ==="
+if launchctl list "$PLIST_LABEL" &>/dev/null; then
+  PID=$(launchctl list "$PLIST_LABEL" | awk 'NR==1{print $1}')
+  if [[ "$PID" != "-" && -n "$PID" ]]; then
+    echo "status:  running (pid $PID)"
+  else
+    EXIT=$(launchctl list "$PLIST_LABEL" | awk 'NR==1{print $2}')
+    echo "status:  loaded but not running (last exit: $EXIT)"
+  fi
+else
+  echo "status:  stopped"
+fi
+
+CONFIG_LINK=$(readlink "$INSTALL_DIR/config" 2>/dev/null || echo "not set")
+echo "config:  $INSTALL_DIR/config -> $CONFIG_LINK"
+
+if [[ -f "$INSTALL_DIR/logs/stdout.log" ]]; then
+  echo
+  echo "--- last 10 lines of stdout.log ---"
+  tail -10 "$INSTALL_DIR/logs/stdout.log"
+fi

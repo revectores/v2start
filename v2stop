@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+PLIST_LABEL="com.rex.v2ray"
+
+if ! launchctl list "$PLIST_LABEL" &>/dev/null; then
+  echo "v2ray is not running"
+  exit 0
+fi
+
+launchctl bootout "gui/$(id -u)/$PLIST_LABEL"
+echo "v2ray stopped"
